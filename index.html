@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Winterfest'25 - Snowglobe: Tiny Worlds, Big Imagination</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <canvas id="snowCanvas"></canvas>
+
+    <div class="content-wrapper">
+        <nav class="top-nav glass-panel">
+            <div class="nav-logo">Winterfest'25</div>
+            <div class="nav-links">
+                <a href="#eventsGrid-section">Events</a>
+                <a href="#general-info">Info</a>
+            </div>
+        </nav>
+
+        <header class="hero">
+            <div class="hero-container-vertical">
+                <div class="hero-text-top">
+                    <h1>Winterfest'25</h1>
+                    <p class="subtitle">Snowglobe: Tiny Worlds, Big Imagination</p>
+                </div>
+                
+                <div class="hero-visual-center">
+                    <img src="snowglobe_center.png" alt="Winterfest Snowglobe" id="mainSnowglobe" class="snowglobe-center">
+                </div>
+
+                <div class="hero-actions-bottom">
+                    <div id="countdown" class="countdown"></div>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdB6NLR0d0Da2JdniAeIx6XPrLhMf9Qjz8XAPq5vGzct9Npeg/viewform"
+                        target="_blank" class="cta-button">Register Now</a>
+                </div>
+            </div>
+        </header>
+
+        <section class="events-section" id="eventsGrid-section">
+            <h2>Events</h2>
+            <div class="events-grid" id="eventsGrid">
+                <!-- Event cards will be populated by JS -->
+            </div>
+        </section>
+
+        <section class="maps-section">
+            <h2>Campus Maps</h2>
+            <div class="maps-grid">
+                <div class="map-card" onclick="openMap('map_ground_floor.png', 'Ground Floor')">
+                    <div class="map-icon">🗺️</div>
+                    <h3>Ground Floor</h3>
+                </div>
+                <div class="map-card" onclick="openMap('map_first_floor.png', '1st Floor')">
+                    <div class="map-icon">🗺️</div>
+                    <h3>1st Floor</h3>
+                </div>
+                <div class="map-card" onclick="openMap('map_second_floor.png', '2nd Floor')">
+                    <div class="map-icon">🗺️</div>
+                    <h3>2nd Floor</h3>
+                </div>
+            </div>
+        </section>
+
+        <footer class="general-info" id="general-info">
+            <div class="glass-panel">
+                <h2>General Guidelines</h2>
+                <ul class="rules-list">
+                    <li>Each campus can send a maximum of 50 students.</li>
+                    <li>Students taking part in cultural events and cricket may participate in all other events as well.
+                    </li>
+                    <li>No overlaps allowed for participants in: club events and sports (badminton, basketball and
+                        football).</li>
+                    <li>Students are allowed to participate in only 2 sports events.</li>
+                    <li>In case of clash in sports events timing, participants can choose the one they wish to be a part
+                        of.</li>
+                    <li>All campuses are requested to reach XIME Kochi on 28th November.</li>
+                    <li>Hotel rooms will be available from 12 PM on 27th to 12 PM on 28th November.</li>
+                    <li>Students must check out before leaving for XIME Kochi campus on the morning of the 28th.</li>
+                    <li>Shuttle buses from hotel to campus will operate from 7:30 AM to 8:10 AM on 28th November.</li>
+                </ul>
+                <div class="schedule-grid">
+                    <div class="schedule-item"><span>Inauguration</span> <span>9:00 AM</span></div>
+                    <div class="schedule-item"><span>Breakfast</span> <span>7:30 AM – 9:00 AM</span></div>
+                    <div class="schedule-item"><span>Lunch</span> <span>12:30 PM – 2:00 PM</span></div>
+                    <div class="schedule-item"><span>Dinner</span> <span>7:30 PM – 9:00 PM</span></div>
+                </div>
+                
+                <div class="location-map">
+                    <h3>Event Location</h3>
+                    <a href="https://maps.app.goo.gl/aTq7VvxKZjze3gxc6" target="_blank" class="map-link">
+                        <span class="map-icon">📍</span> View on Google Maps
+                    </a>
+                </div>
+
+                <div class="coordinators">
+                    <h3>Coordinators</h3>
+                    <p>Krishnendu Pillai - 94625 14528</p>
+                    <p>Akash Pandey - 72249 39239</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modal Template -->
+    <div id="eventModal" class="modal">
+        <div class="modal-content glass-panel">
+            <span class="close-modal">&times;</span>
+            <h2 id="modalTitle">Event Title</h2>
+            <div class="modal-body">
+                <p id="modalDescription" class="event-description"></p>
+
+                <div class="modal-section">
+                    <h3>Rules</h3>
+                    <ul id="modalRules"></ul>
+                </div>
+
+                <div class="modal-section">
+                    <h3>SPOC</h3>
+                    <div id="modalSpoc"></div>
+                </div>
+
+                <div class="modal-section" style="text-align: center; border: none;">
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdB6NLR0d0Da2JdniAeIx6XPrLhMf9Qjz8XAPq5vGzct9Npeg/viewform" 
+                       target="_blank" class="cta-button">Register for Event</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Map Modal -->
+    <div id="mapModal" class="modal">
+        <div class="modal-content glass-panel map-modal-content">
+            <span class="close-modal" id="closeMapModal">&times;</span>
+            <h2 id="mapModalTitle">Floor Map</h2>
+            <div class="map-container">
+                <img id="mapModalImage" src="" alt="Campus Map">
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
